@@ -1,0 +1,67 @@
+name: doccrm-infra
+
+services:
+  redis:
+    image: redis:7.4.12-bookworm
+    container_name: doccrm-redis
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --appendfsync everysec --requirepass "$${REDIS_PASSWORD}"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Missing REDIS_PASSWORD}
+    ports:
+      - '0.0.0.0:6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - REDISCLI_AUTH="$${REDIS_PASSWORD}" redis-cli ping | grep -q PONG
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  falkordb:
+    image: falkordb/falkordb-server:v4.22.3
+    container_name: doccrm-falkordb
+    restart: unless-stopped
+    environment:
+      FALKORDB_PASSWORD: ${FALKORDB_PASSWORD:?Missing FALKORDB_PASSWORD}
+      REDIS_ARGS: '--requirepass ${FALKORDB_PASSWORD} --appendonly yes --appendfsync everysec'
+    ports:
+      - '0.0.0.0:6380:6379'
+    volumes:
+      - falkordb_data:/var/lib/falkordb/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - REDISCLI_AUTH="$${FALKORDB_PASSWORD}" redis-cli ping | grep -q PONG
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+volumes:
+  redis_data:
+    name: doccrm_redis_data
+  falkordb_data:
+    name: doccrm_falkordb_data
+
+networks:
+  default:
+    name: doccrm-infra_default

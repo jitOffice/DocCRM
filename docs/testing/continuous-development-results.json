@@ -1,0 +1,58 @@
+{
+  "project": "DocCRM",
+  "projectComplete": false,
+  "recordedAt": "2026-11-15T22:54:37.9303826+08:00",
+  "branch": "main",
+  "head": "d9edf9ff833bf733adb9a41530c5c7bfa353cdd5",
+  "unit": {
+    "web": 28,
+    "api": 62,
+    "status": "passed"
+  },
+  "integration": {
+    "successCases": 6,
+    "status": "passed",
+    "ticketCases": 8,
+    "tests": 139,
+    "infrastructure": "real isolated MySQL, Redis/Bull, FalkorDB",
+    "suites": 16
+  },
+  "browser": {
+    "errors": 0,
+    "modelCalls": 0,
+    "status": "passed",
+    "businessMock": false,
+    "viewports": [
+      1440,
+      390
+    ],
+    "newScenarios": 7,
+    "jitwordLiveTested": false
+  },
+  "migrations": {
+    "developmentPending": 8,
+    "roundtrip": "up/down/up",
+    "database": "doccrm_migration_test",
+    "developmentModified": false,
+    "developmentApplied": 8,
+    "verified": 16
+  },
+  "openapi": {
+    "paths": 167,
+    "operations": 223
+  },
+  "typecheck": "passed",
+  "lint": "passed",
+  "build": "passed",
+  "security": {
+    "allLow": 4,
+    "productionModerate": 11,
+    "gate": "passed",
+    "allHigh": 1,
+    "allModerate": 23,
+    "allCritical": 0
+  },
+  "embeddingUsed": false,
+  "gitCommitted": false,
+  "nextEntry": "M6 contract amendment approval adapter, unified BI and remaining L2C work; M2 only after M6 complete"
+}

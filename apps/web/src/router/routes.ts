@@ -1,0 +1,260 @@
+import type { RouteRecordRaw } from 'vue-router';
+import AppLayout from '@/layouts/AppLayout.vue';
+
+export const routes: RouteRecordRaw[] = [
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('@/views/LoginView.vue'),
+    meta: { title: '登录', requiresAuth: false },
+  },
+  {
+    path: '/forgot-password',
+    name: 'forgot-password',
+    component: () => import('@/views/ForgotPasswordView.vue'),
+    meta: { title: '找回密码', requiresAuth: false },
+  },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('@/views/RegisterView.vue'),
+    meta: { title: '邀请码注册', requiresAuth: false },
+  },
+  {
+    // 独立整页 JitWord 协同编辑页：由 window.open 打开，全屏渲染，不走侧边栏布局。
+    // 只传标识（localDocumentId/businessType/businessId/name），ticket 由页面现场签发，不经 URL 传递。
+    path: '/documents/jitword-editor',
+    name: 'jitword-editor',
+    component: () => import('@/views/documents/JitwordEditorView.vue'),
+    meta: { title: '在线协同编辑', requiresAuth: true },
+  },
+  {
+    path: '/',
+    component: AppLayout,
+    redirect: '/workspace',
+    meta: { requiresAuth: true },
+    children: [
+      {
+        path: 'business-overview',
+        name: 'business-overview',
+        component: () => import('@/views/ai/BusinessOverviewView.vue'),
+        meta: { title: '统一经营看板', requiresAuth: true, permission: 'bi:overview:read' },
+      },
+      {
+        path: 'customer-success',
+        name: 'customer-success',
+        component: () => import('@/views/crm/CustomerSuccessView.vue'),
+        meta: { title: '客户成功与续约', requiresAuth: true, permission: 'ops:success:read' },
+      },
+      {
+        path: 'service/tickets',
+        name: 'service-tickets',
+        component: () => import('@/views/crm/TicketsView.vue'),
+        meta: { title: '服务工单', requiresAuth: true, permission: 'ops:ticket:read' },
+      },
+      {
+        path: 'delivery',
+        name: 'delivery-projects',
+        component: () => import('@/views/crm/DeliveryView.vue'),
+        meta: { title: '交付项目', requiresAuth: true, permission: 'ops:delivery:read' },
+      },
+      {
+        path: 'intelligence',
+        name: 'business-intelligence',
+        component: () => import('@/views/ai/BusinessIntelligenceView.vue'),
+        meta: { title: '业务智能', requiresAuth: true, permission: 'ai:workspace:use' },
+      },
+      {
+        path: 'graph',
+        name: 'knowledge-graph',
+        component: () => import('@/views/graph/KnowledgeGraphView.vue'),
+        meta: { title: '业务关系图谱', requiresAuth: true, permission: 'graph:read' },
+      },
+      {
+        path: 'admin/graph',
+        name: 'graph-management',
+        component: () => import('@/views/graph/GraphManagementView.vue'),
+        meta: { title: '图谱同步管理', requiresAuth: true, permission: 'graph:manage' },
+      },
+      {
+        path: 'ai',
+        name: 'ai-workspace',
+        component: () => import('@/views/ai/AiWorkspaceView.vue'),
+        meta: { title: 'AI 工作台', requiresAuth: true, permission: 'ai:workspace:use' },
+      },
+      {
+        path: 'settings/ai',
+        name: 'ai-personal-settings',
+        redirect: { name: 'ai-workspace', query: { settings: '1' } },
+        meta: { title: '个人 AI 设置', requiresAuth: true, permission: 'ai:workspace:use' },
+      },
+      {
+        path: 'admin/ai-providers',
+        name: 'ai-providers',
+        component: () => import('@/views/ai/AiProvidersView.vue'),
+        meta: { title: '模型服务商', requiresAuth: true, permission: 'ai:provider:read' },
+      },
+      {
+        path: 'documents',
+        name: 'document-library',
+        component: () => import('@/views/documents/DocumentLibraryView.vue'),
+        meta: { title: '文档资料库', requiresAuth: true },
+      },
+      ...(['inbox', 'initiated', 'processed'] as const).map((kind) => ({
+        path: 'approvals/' + kind,
+        name: 'approval-' + kind,
+        component: () => import('@/views/approvals/ApprovalListView.vue'),
+        props: { kind },
+        meta: {
+          title: { inbox: '我的待审批', initiated: '我发起的', processed: '我已处理的' }[kind],
+          requiresAuth: true,
+          permission: 'approval:' + kind + ':read',
+        },
+      })),
+      {
+        path: 'approvals/detail/:id',
+        name: 'approval-detail',
+        component: () => import('@/views/approvals/ApprovalDetailView.vue'),
+        meta: { title: '审批详情', requiresAuth: true, permission: 'approval:detail:read' },
+      },
+      {
+        path: 'approvals/templates',
+        name: 'approval-templates',
+        component: () => import('@/views/approvals/ApprovalTemplatesView.vue'),
+        meta: { title: '审批模板管理', requiresAuth: true, permission: 'approval:template:read' },
+      },
+      {
+        path: 'finance/quotes',
+        name: 'finance-quote',
+        component: () => import('@/views/finance/FinanceView.vue'),
+        props: { resource: 'quote' },
+        meta: { title: '报价管理', requiresAuth: true, permission: 'crm:quote:read' },
+      },
+      {
+        path: 'finance/contracts',
+        name: 'finance-contract',
+        component: () => import('@/views/finance/FinanceView.vue'),
+        props: { resource: 'contract' },
+        meta: { title: '合同管理', requiresAuth: true, permission: 'crm:contract:read' },
+      },
+      {
+        path: 'finance/payments',
+        name: 'finance-payment',
+        component: () => import('@/views/finance/FinanceView.vue'),
+        props: { resource: 'payment' },
+        meta: { title: '回款管理', requiresAuth: true, permission: 'crm:payment:read' },
+      },
+
+      {
+        path: 'crm/customers',
+        name: 'crm-customer',
+        component: () => import('@/views/crm/BusinessView.vue'),
+        props: { resource: 'customer' },
+        meta: { title: '客户管理', requiresAuth: true, permission: 'crm:customer:read' },
+      },
+      {
+        path: 'crm/contacts',
+        name: 'crm-contact',
+        component: () => import('@/views/crm/BusinessView.vue'),
+        props: { resource: 'contact' },
+        meta: { title: '联系人', requiresAuth: true, permission: 'crm:contact:read' },
+      },
+      {
+        path: 'crm/leads',
+        name: 'crm-lead',
+        component: () => import('@/views/crm/BusinessView.vue'),
+        props: { resource: 'lead' },
+        meta: { title: '线索管理', requiresAuth: true, permission: 'crm:lead:read' },
+      },
+      {
+        path: 'crm/opportunities',
+        name: 'crm-opportunity',
+        component: () => import('@/views/crm/BusinessView.vue'),
+        props: { resource: 'opportunity' },
+        meta: { title: '商机管理', requiresAuth: true, permission: 'crm:opportunity:read' },
+      },
+      {
+        path: 'crm/tasks',
+        name: 'crm-task',
+        component: () => import('@/views/crm/BusinessView.vue'),
+        props: { resource: 'task' },
+        meta: { title: '任务管理', requiresAuth: true, permission: 'crm:task:read' },
+      },
+      {
+        path: 'crm/activities',
+        name: 'crm-activity',
+        component: () => import('@/views/crm/BusinessView.vue'),
+        props: { resource: 'activity' },
+        meta: { title: '跟进记录', requiresAuth: true, permission: 'crm:activity:read' },
+      },
+      {
+        path: 'workspace',
+        name: 'workspace',
+        component: () => import('@/views/WorkspaceView.vue'),
+        meta: { title: '工作台', requiresAuth: true },
+      },
+      {
+        path: 'crm/lifecycle',
+        name: 'crm-lifecycle',
+        component: () => import('@/views/crm/LifecycleView.vue'),
+        meta: { title: '公海与重复核查', requiresAuth: true },
+      },
+      {
+        path: 'admin/users',
+        name: 'admin-users',
+        component: () => import('@/views/admin/UsersView.vue'),
+        meta: {
+          title: '用户管理',
+          requiresAuth: true,
+          permission: 'system:user:read',
+        },
+      },
+      {
+        path: 'admin/departments',
+        name: 'admin-departments',
+        component: () => import('@/views/admin/DepartmentsView.vue'),
+        meta: {
+          title: '团队管理',
+          requiresAuth: true,
+          permission: 'system:department:read',
+        },
+      },
+      {
+        path: 'admin/roles',
+        name: 'admin-roles',
+        component: () => import('@/views/admin/RolesView.vue'),
+        meta: {
+          title: '角色管理',
+          requiresAuth: true,
+          permission: 'system:role:read',
+        },
+      },
+      {
+        path: 'admin/roles/:id',
+        name: 'admin-role-detail',
+        component: () => import('@/views/admin/RoleDetailView.vue'),
+        meta: {
+          title: '角色详情',
+          requiresAuth: true,
+          permission: 'system:role:read',
+        },
+      },
+      {
+        path: 'admin/audit-logs',
+        name: 'admin-audit-logs',
+        component: () => import('@/views/admin/AuditLogsView.vue'),
+        meta: {
+          title: '操作审计',
+          requiresAuth: true,
+          permission: 'system:audit:read',
+        },
+      },
+    ],
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('@/views/NotFoundView.vue'),
+    meta: { title: '页面不存在', requiresAuth: false },
+  },
+];

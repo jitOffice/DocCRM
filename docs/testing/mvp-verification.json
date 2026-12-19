@@ -1,0 +1,102 @@
+{
+  "project": "DocCRM",
+  "milestone": "2026-11-13 local CRM MVP (P0 plus finance and in-app notifications)",
+  "projectStatus": "IN_PROGRESS",
+  "verifiedAt": "2026-11-13T09:22:56.184146+00:00",
+  "entry": "http://127.0.0.1:5173",
+  "api": "http://127.0.0.1:3000/api/v1",
+  "checks": {
+    "apiUnit": {
+      "status": "PASS",
+      "tests": 29
+    },
+    "webUnit": {
+      "status": "PASS",
+      "tests": 13
+    },
+    "integration": {
+      "status": "PASS",
+      "tests": 57,
+      "suites": 6,
+      "services": ["MySQL", "Redis", "FalkorDB", "Bull"]
+    },
+    "browserCore": {
+      "status": "PASS",
+      "checks": 22
+    },
+    "browserFinance": {
+      "status": "PASS",
+      "checks": 13
+    },
+    "browserNotifications": {
+      "status": "PASS",
+      "checks": 4
+    },
+    "migrationRoundtrip": {
+      "status": "PASS",
+      "migrations": 5,
+      "database": "doccrm_migration_test"
+    },
+    "lint": {
+      "status": "PASS"
+    },
+    "format": {
+      "status": "PASS"
+    },
+    "typecheck": {
+      "status": "PASS"
+    },
+    "build": {
+      "status": "PASS",
+      "warning": "TDesign main chunk exceeds 500kB"
+    },
+    "securityCheck": {
+      "status": "PASS"
+    },
+    "dependencyAudit": {
+      "status": "PASS_AT_EXISTING_THRESHOLDS",
+      "productionModerate": 11,
+      "allLow": 4,
+      "allModerate": 23,
+      "allHigh": 1,
+      "note": "Frozen Vite high advisory remains mitigated, not eliminated"
+    },
+    "jitwordPreflight": {
+      "status": "NOT_CONFIGURED",
+      "exitCode": 2,
+      "note": "Public editor/SDK reachable; unauthenticated ticket POST returns 401; no authenticated integration claim"
+    }
+  },
+  "browserEvidenceRoot": "C:/Users/Administrator/Documents/ChatGPT/DocCRM 智联客户平台/.work",
+  "missingJitwordEnvironmentVariables": [
+    "JITWORD_TENANT_KEY",
+    "JITWORD_PROVIDER_KEY",
+    "JITWORD_CLIENT_SECRET"
+  ],
+  "unresolved": [
+    "Remaining M1 features and full acceptance",
+    "JitWord authenticated integration and server revision/webhook protocol",
+    "Document indexing and AI evidence",
+    "Business graph synchronization",
+    "Formal approvals, signing and contract amendments",
+    "Delivery, acceptance and customer success",
+    "M7 system-level completion"
+  ],
+  "gitCommitted": false,
+  "realEnvModified": false,
+  "dependencyLockModified": false,
+  "subsequentIncrement": {
+    "milestone": "M1-E sales views",
+    "verifiedAt": "2026-11-13T09:48:35.536206+00:00",
+    "status": "PASS",
+    "integrationTests": 59,
+    "integrationSuites": 6,
+    "additionalBrowserChecks": 5,
+    "totalBrowserChecks": 44,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "build": "PASS",
+    "migrationAdded": false,
+    "dependencyAdded": false
+  }
+}

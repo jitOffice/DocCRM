@@ -1,0 +1,201 @@
+:root {
+  /* TDesign 1.20 uses palette aliases for links, focus rings and disabled controls. */
+  --td-brand-color-1: #edf4ff;
+  --td-brand-color-2: #dceaff;
+  --td-brand-color-3: #b4d2fb;
+  --td-brand-color-4: #8cbbf5;
+  --td-brand-color-5: #589ded;
+  --td-brand-color-6: #168ce6;
+  --td-brand-color-7: #1769e0;
+  --td-brand-color-8: #1458c0;
+  --td-brand-color-9: #104793;
+  --td-brand-color-10: #0b326a;
+  --td-brand-color-focus: var(--td-brand-color-2);
+  --td-brand-color-disabled: var(--td-brand-color-3);
+  --td-brand-color-light-hover: var(--td-brand-color-2);
+  --td-text-color-brand: var(--td-brand-color);
+  --td-text-color-link: var(--td-brand-color-active);
+  --td-component-stroke: var(--td-border-level-1-color);
+  --td-component-border: var(--td-border-level-2-color);
+  --td-bg-color-container-hover: #f2f7ff;
+  --td-bg-color-container-active: #e7f0ff;
+  --td-bg-color-secondarycontainer-hover: #edf4ff;
+  --td-bg-color-component: #edf2fa;
+  --td-bg-color-component-hover: #e3ecfa;
+  --td-bg-color-component-disabled: #f1f4f8;
+  --td-bg-color-specialcomponent: #ffffff;
+  --td-text-color-disabled: #9aa7b8;
+  --td-success-color-light: #edf9f0;
+  --td-warning-color-light: #fff5e9;
+  --td-error-color-light: #fff0f0;
+  --crm-brand-gradient: linear-gradient(90deg, #1769e0, #168ce6);
+  --crm-page-background:
+    radial-gradient(ellipse at 12% 0%, #e8f1ff 0, transparent 48%),
+    linear-gradient(145deg, #f5f9ff, #f1f6ff 60%, #f8fbff);
+  --crm-shadow-hover: 0 8px 24px rgb(40 83 150 / 9%);
+  --crm-surface-glass: rgb(255 255 255 / 88%);
+  --crm-success-soft: #edf9f0;
+  --crm-error-soft: #fff0f0;
+  --td-brand-color: #1769e0;
+  --td-brand-color-hover: #168ce6;
+  --td-brand-color-active: #1458c0;
+  --td-brand-color-light: #edf4ff;
+  --td-success-color: #00b42a;
+  --td-warning-color: #ff7d00;
+  --td-error-color: #f53f3f;
+  --td-info-color: #0086ff;
+  --td-ai-color: #ff9500;
+  --td-text-color-primary: #1d2939;
+  --td-text-color-secondary: #64748b;
+  --td-text-color-placeholder: #71839b;
+  --td-border-level-1-color: #e8eef8;
+  --td-border-level-2-color: #e3eaf5;
+  --td-bg-color-page: #f3f7ff;
+  --td-bg-color-container: #fff;
+  --td-bg-color-secondarycontainer: #f7faff;
+  --doccrm-sider-width: 232px;
+  --doccrm-header-height: 64px;
+  --doccrm-content-max-width: 1440px;
+  --doccrm-font-family:
+    'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --td-font-family: var(--doccrm-font-family);
+  --crm-font-body: 14px;
+  --crm-font-caption: 12px;
+  --crm-font-section: 16px;
+  --crm-font-title: 24px;
+  --crm-font-number: 28px;
+  --crm-space-1: 4px;
+  --crm-space-2: 8px;
+  --crm-space-3: 12px;
+  --crm-space-4: 16px;
+  --crm-space-5: 20px;
+  --crm-space-6: 24px;
+  --crm-page-padding: 24px 28px;
+  --crm-card-padding: 22px;
+  --crm-section-gap: 20px;
+  --crm-radius: 16px;
+  --crm-radius-control: 9px;
+  --crm-shadow: 0 4px 18px rgb(40 83 150 / 5.5%);
+  --crm-brand-soft: #edf4ff;
+  --crm-brand-soft-hover: #e6effd;
+  --crm-brand-border: #c9dcfa;
+  --crm-brand-strong: #1458c0;
+  --crm-brand-on-dark: #589ded;
+  --crm-brand-action: #1769e0;
+  --crm-brand-action-hover: #1458c0;
+  --crm-brand-action-active: #104793;
+  --crm-ai-soft: #fff5e9;
+  --crm-white: #fff;
+  --crm-neutral-soft: #f7faff;
+  --crm-table-row-height: 60px;
+  --crm-table-head-height: 48px;
+  --crm-form-gap: 20px;
+  --crm-drawer-width: 880px;
+  --crm-dialog-width: 720px;
+  --td-radius-default: var(--crm-radius-control);
+  --td-radius-medium: var(--crm-radius-control);
+  --td-radius-large: var(--crm-radius);
+  --td-comp-size-m: 36px;
+  --td-comp-size-l: 40px;
+}
+html {
+  font-family: var(--doccrm-font-family);
+  color: var(--td-text-color-primary);
+  background: var(--td-bg-color-page);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  font-size: var(--crm-font-body);
+  line-height: 1.5;
+  background: var(--td-bg-color-page);
+}
+#app {
+  min-height: 100vh;
+}
+* {
+  box-sizing: border-box;
+}
+a {
+  color: var(--td-brand-color);
+  text-decoration: none;
+}
+.doccrm-page,
+.crm-page {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--doccrm-content-max-width);
+  margin: 0 auto;
+}
+.doccrm-text-secondary {
+  color: var(--td-text-color-secondary);
+}
+.doccrm-ai-color {
+  color: var(--td-ai-color);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9cdd4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+@media (max-width: 1350px) {
+  :root {
+    --crm-page-padding: 24px;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --crm-page-padding: 16px;
+    --crm-card-padding: 16px;
+    --crm-section-gap: 16px;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --td-text-color-primary: #e7edf7;
+  --td-text-color-secondary: #a7b5c9;
+  --td-text-color-placeholder: #8495ad;
+  --td-text-color-link: var(--td-brand-color-hover);
+  --td-border-level-1-color: #2a3a51;
+  --td-border-level-2-color: #35465d;
+  --td-bg-color-page: #0b1220;
+  --td-bg-color-container: #111c2e;
+  --td-bg-color-secondarycontainer: #17243a;
+  --td-bg-color-container-hover: #1d2c43;
+  --td-bg-color-container-active: #22334e;
+  --td-bg-color-secondarycontainer-hover: #203149;
+  --td-bg-color-component: #1c2a40;
+  --td-bg-color-component-hover: #263750;
+  --td-bg-color-component-disabled: #202e43;
+  --td-bg-color-specialcomponent: #17243a;
+  --td-text-color-disabled: #8192aa;
+  --td-success-color-light: #163725;
+  --td-warning-color-light: #3b2c18;
+  --td-error-color-light: #3d2429;
+  --crm-page-background:
+    radial-gradient(ellipse at 12% 0%, rgb(31 70 125 / 22%) 0, transparent 48%),
+    linear-gradient(145deg, #0d1728, #101b2d 60%, #0b1422);
+  --crm-surface-glass: rgb(17 28 46 / 94%);
+  --crm-success-soft: #173b2c;
+  --crm-error-soft: #40252b;
+  --crm-ai-soft: #3b2d1b;
+  --crm-brand-on-dark: #8cbbf5;
+  --crm-brand-action: #1769e0;
+  --crm-brand-action-hover: #1458c0;
+  --crm-brand-action-active: #104793;
+  --crm-neutral-soft: #17243a;
+  --crm-white: #111c2e;
+  --crm-shadow: 0 4px 18px rgb(0 0 0 / 22%);
+  --crm-shadow-hover: 0 8px 24px rgb(0 0 0 / 32%);
+}

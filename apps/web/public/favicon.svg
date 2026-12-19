@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DocCRM">
+  <rect width="64" height="64" rx="14" fill="#0052CC" />
+  <path
+    d="M20 16h13.5c10.2 0 17 6.3 17 16s-6.8 16-17 16H20V16Zm8 7v18h5.2c5.7 0 9.3-3.4 9.3-9s-3.6-9-9.3-9H28Z"
+    fill="#FFFFFF"
+  />
+  <circle cx="48" cy="17" r="5" fill="#FF9500" />
+</svg>

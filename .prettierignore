@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+logs
+pnpm-lock.yaml
+docs/api/openapi.json
+
+.pnpm-store
+prd
+*.zip
+

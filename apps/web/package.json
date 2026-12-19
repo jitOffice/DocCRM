@@ -1,0 +1,38 @@
+{
+  "name": "@doccrm/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DocCRM Vue 3 web client",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "dev:lan": "vite --config vite.lan.config.ts --port 5173",
+    "build": "vue-tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit && vite build",
+    "typecheck": "vue-tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "@antv/g6": "4.8.24",
+    "@doccrm/shared": "workspace:*",
+    "@fingerprintjs/fingerprintjs": "4.5.0",
+    "axios": "1.21.1",
+    "docx-preview": "0.4.1",
+    "pinia": "2.3.1",
+    "tdesign-icons-vue-next": "0.4.12",
+    "tdesign-vue-next": "1.20.11",
+    "vue": "3.5.45",
+    "vue-router": "4.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@vitejs/plugin-vue": "5.2.4",
+    "@vue/test-utils": "2.5.1",
+    "jsdom": "25.0.1",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "3.2.7",
+    "vue-tsc": "2.2.12"
+  }
+}
